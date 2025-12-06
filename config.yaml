@@ -1,0 +1,135 @@
+# AnswerFlow AI Configuration
+
+# Model Settings
+model:
+  question_classifier:
+    model_name: "distilbert-base-uncased"
+    max_length: 128
+    num_labels: 7
+    confidence_threshold: 0.75
+  
+  similarity:
+    model_name: "sentence-transformers/all-MiniLM-L6-v2"
+    similarity_threshold: 0.65
+  
+  paths:
+    classifier_model: "data/models/question_classifier.pt"
+    similarity_model: "data/models/similarity_model"
+    templates: "data/templates/answer_templates.json"
+
+# Question Type Categories
+question_types:
+  - SIZE_DIMENSION
+  - MATERIAL_COMPOSITION
+  - CARE_INSTRUCTIONS
+  - COMPATIBILITY
+  - COLOR_STYLE
+  - WARRANTY_RETURN
+  - GENERAL
+
+# Validation Rules
+validation:
+  min_sentence_length: 15
+  max_sentence_length: 300
+  require_complete_sentence: true
+  min_word_count: 5  # Minimum words for a valid sentence
+  
+  forbidden_patterns:
+    - "^[A-Za-z\\s]+:\\s*[A-Za-z0-9,\\s]+$"  # "Attribute: Value" pattern
+    - "^Based on the description,.*"         # Generic prefix
+    - "^\\d+%\\s+[A-Za-z]+,\\s*\\d+"        # Raw data dump pattern
+  
+  forbidden_phrases:
+    - "This product features quality design"
+    - "This product features Memory Foam"
+    - "Based on the description"
+    - "This is a great product"
+
+# Answer Templates Priority
+templates:
+  use_templates: true
+  fallback_to_generation: false
+  template_confidence_threshold: 0.7
+
+# Fallback Settings
+fallback:
+  message: "Needs BUs Intervention"
+  triggers:
+    - no_relevant_attributes
+    - low_confidence_match
+    - validation_failed
+    - generic_answer_detected
+    - raw_data_dump_detected
+  
+  min_attribute_relevance: 0.5
+  max_fallback_rate: 0.20  # Alert if >20% of questions need fallback
+
+# Size-Specific Rules
+size_rules:
+  enabled: true
+  redirect_to_guide: true
+  guide_message: "Please refer to the Size Chart & Size Guide information on the product page for detailed sizing."
+  
+  size_keywords:
+    - "size"
+    - "fit"
+    - "measurement"
+    - "dimension"
+    - "length"
+    - "width"
+    - "height"
+    - "how big"
+    - "how tall"
+    - "how long"
+
+# Care Instructions Rules
+care_rules:
+  enabled: true
+  transform_to_sentence: true
+  
+  care_keywords:
+    - "wash"
+    - "clean"
+    - "care"
+    - "maintain"
+    - "dry"
+    - "iron"
+    - "bleach"
+    - "dishwasher"
+    - "machine wash"
+
+# Logging
+logging:
+  level: "INFO"
+  log_file: "logs/answerflow_ai.log"
+  log_format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  metrics:
+    enabled: true
+    track_confidence_scores: true
+    track_processing_time: true
+    track_fallback_reasons: true
+
+# Performance
+performance:
+  batch_size: 32
+  max_workers: 4
+  cache_embeddings: true
+  cache_size: 1000
+
+# Training
+training:
+  epochs: 50
+  batch_size: 16
+  learning_rate: 2e-5
+  warmup_steps: 500
+  weight_decay: 0.01
+  
+  validation_split: 0.15
+  test_split: 0.15
+  random_seed: 42
+  
+  early_stopping:
+    enabled: true
+    patience: 5
+    min_delta: 0.001

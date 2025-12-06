@@ -1,0 +1,4 @@
+2025-11-24 14:33:41 - answerflow_ai_main - INFO - Loaded preprocessed data from answerflow_input_for_chatgpt.json
+2025-11-24 14:33:41 - answerflow_ai_main - INFO - Processed 0 questions
+2025-11-24 14:33:41 - answerflow_ai_main - INFO - Results saved to .\answerflow_input_for_chatgpt_ai_answers.json
+2025-11-24 14:33:41 - answerflow_ai_main - INFO - AnswerFlow AI processing completed

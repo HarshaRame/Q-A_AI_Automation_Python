@@ -1,0 +1,116 @@
+{
+  "templates": {
+    "SIZE_DIMENSION": {
+      "with_value": [
+        "This item measures {value}.",
+        "The {attribute} of this product is {value}.",
+        "This product has a {attribute} of {value}.",
+        "The dimensions are {value}."
+      ],
+      "multiple_values": [
+        "This item features the following dimensions: {values}.",
+        "The measurements for this product are: {values}."
+      ],
+      "no_data": "Please refer to the Size Chart & Size Guide information on the product page for detailed sizing."
+    },
+    "MATERIAL_COMPOSITION": {
+      "with_value": [
+        "This item is made from {value}.",
+        "The {attribute} is {value}.",
+        "This product is constructed from {value} for quality and durability.",
+        "This item features {value} construction."
+      ],
+      "fiber_content": [
+        "This product is made from {value}.",
+        "The fiber content is {value}."
+      ],
+      "no_data": "Material composition information is not available for this product."
+    },
+    "CARE_INSTRUCTIONS": {
+      "with_value": [
+        "Care instructions: {value}.",
+        "To care for this item: {value}.",
+        "This product can be maintained by: {value}."
+      ],
+      "machine_wash": [
+        "This item is machine washable. {details}",
+        "Machine wash this product. {details}"
+      ],
+      "hand_wash": [
+        "Hand wash only for best results. {details}",
+        "This item should be hand washed. {details}"
+      ],
+      "no_data": "Please refer to the care label on the product for detailed care instructions."
+    },
+    "COMPATIBILITY": {
+      "with_value": [
+        "This product is compatible with {value}.",
+        "This item works with {value}.",
+        "Yes, this is suitable for {value}."
+      ],
+      "no_data": "Compatibility information is not available. Please verify product specifications."
+    },
+    "COLOR_STYLE": {
+      "color": [
+        "This item is available in {value}.",
+        "The color of this product is {value}.",
+        "This product comes in {value}."
+      ],
+      "style": [
+        "The style of this item is {value}.",
+        "This product features a {value} design.",
+        "This item has a {value} style."
+      ],
+      "no_data": "Please refer to the product images for color and style details."
+    },
+    "WARRANTY_RETURN": {
+      "warranty": [
+        "This product includes {value}.",
+        "Warranty: {value}."
+      ],
+      "no_data": "Please refer to our warranty and return policy page for detailed information."
+    },
+    "GENERAL": {
+      "with_value": [
+        "Regarding your question: {value}.",
+        "The {attribute} for this product is {value}.",
+        "{attribute}: {value}."
+      ],
+      "feature": [
+        "This product features {value}.",
+        "This item includes {value}."
+      ],
+      "no_data": "Needs BUs Intervention"
+    }
+  },
+  
+  "sentence_connectors": [
+    "Additionally,",
+    "Furthermore,",
+    "Also,",
+    "Moreover,",
+    "In addition,"
+  ],
+  
+  "value_formatters": {
+    "percentage": "{value}%",
+    "dimension": "{value}",
+    "list": "{item1}, {item2}, and {item3}",
+    "range": "{min} to {max}"
+  },
+  
+  "attribute_name_mappings": {
+    "fiber content": "fiber content",
+    "fiber_content": "fiber content",
+    "material": "material",
+    "care instructions": "care instructions",
+    "care_instructions": "care instructions",
+    "washing instructions": "care instructions",
+    "color": "color",
+    "colour": "color",
+    "size": "size",
+    "dimensions": "dimensions",
+    "weight": "weight",
+    "warranty": "warranty"
+  }
+}
